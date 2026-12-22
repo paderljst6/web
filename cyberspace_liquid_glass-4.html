@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101522">
+<title>Cyberspace — Catatan Keamanan Siber</title>
+<style>
+:root{
+ --bg:#07130f;--bg2:#0b1d16;--text:#eef8f0;--muted:#a6b9aa;
+ --line:rgba(184,230,196,.16);--glass:rgba(19,49,34,.58);
+ --accent:#a6e3ad;--lime:#d2f27b;--deep:#10291d;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;min-height:100vh;color:var(--text);
+ font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;
+ background:
+ radial-gradient(ellipse at 75% 4%,rgba(74,130,82,.25),transparent 32%),
+ radial-gradient(ellipse at 12% 80%,rgba(44,104,67,.18),transparent 34%),
+ linear-gradient(145deg,#06110d 0%,#0a1b13 48%,#07140f 100%);
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;
+ background-image:linear-gradient(rgba(201,241,205,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(201,241,205,.06) 1px,transparent 1px);
+ background-size:48px 48px;mask-image:linear-gradient(to bottom,black,transparent 88%);
+}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1050px,calc(100% - 310px));margin:0 5vw 0 auto}
+.glass{
+ background:linear-gradient(145deg,rgba(27,65,43,.66),rgba(11,34,23,.58));
+ border:1px solid var(--line);box-shadow:0 22px 65px rgba(0,0,0,.25),inset 0 1px rgba(231,255,234,.08);
+ backdrop-filter:blur(24px) saturate(135%);-webkit-backdrop-filter:blur(24px) saturate(135%);
+ border-radius:24px;
+}
+nav{
+ position:fixed;z-index:10;left:24px;top:24px;bottom:24px;width:220px;
+ padding:24px 15px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:34px;
+ background:rgba(8,28,18,.76);border:1px solid rgba(184,230,196,.17);
+ box-shadow:0 20px 60px #0005,inset 0 1px #ffffff0d;
+ backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);border-radius:28px;
+}
+.brand{font-size:24px;font-weight:800;letter-spacing:-1.2px;padding:4px 10px}
+.brand span{color:var(--lime)}
+.links{display:flex;flex-direction:column;gap:8px}
+.links a{
+ font-size:13px;color:#b7cbbb;padding:13px 14px;border-radius:14px;
+ border:1px solid transparent;transition:.2s;
+}
+.links a:hover,.links a.active{color:#f3fff3;background:rgba(165,222,167,.12);border-color:rgba(165,222,167,.15)}
+nav:after{content:"PERSONAL CYBER NOTES  /  2026";margin-top:auto;padding:12px 10px;color:#789482;font-size:9px;letter-spacing:1.4px;line-height:1.7}
+.hero{
+ padding:76px 0 55px;display:grid;grid-template-columns:1.2fr .8fr;gap:26px;align-items:center;min-height:570px;
+}
+.eyebrow{color:var(--lime);font-size:11px;text-transform:uppercase;letter-spacing:2.4px;font-weight:750}
+.hero h1{font-size:clamp(43px,6.2vw,76px);line-height:.99;letter-spacing:-3.5px;margin:22px 0}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{color:var(--muted);font-size:16px;line-height:1.85;max-width:620px}
+.actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:28px}
+.btn{padding:13px 19px;border-radius:13px;font-weight:700;font-size:13px;background:linear-gradient(135deg,#d2f27b,#8fd6a0);color:#102317;box-shadow:0 8px 25px #9bdc8a22}
+.btn.secondary{background:rgba(176,220,181,.07);color:#e8f6e9;border:1px solid var(--line)}
+.orb-card{
+ padding:28px;min-height:330px;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;
+ background:radial-gradient(circle at 50% 40%,rgba(139,205,137,.16),transparent 56%),linear-gradient(145deg,rgba(25,65,42,.72),rgba(9,29,19,.72));
+}
+.orb{width:170px;height:170px;border-radius:50%;background:radial-gradient(circle at 32% 25%,#efffd8,#b5e88b 22%,#4b9561 54%,#153c2a 82%);box-shadow:0 0 70px #9ddd7d33,inset -18px -20px 35px #06180e99;position:relative}
+.orb:after{content:"";position:absolute;inset:23px;border:1px solid #e6ffd899;border-radius:50%;transform:rotate(-30deg) scaleX(1.45)}
+.orb-card small{display:block;color:#a6c4aa;margin-top:23px;font-size:10px;letter-spacing:1.8px}
+section{padding:30px 0 52px;scroll-margin-top:35px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px;padding-bottom:17px;border-bottom:1px solid var(--line)}
+.section-head h2{font-size:31px;letter-spacing:-1.2px;margin:8px 0 0}
+.section-head p{color:var(--muted);margin:0;max-width:480px;line-height:1.65;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{padding:27px;transition:transform .25s,border-color .25s,background .25s}
+.card:hover{transform:translateY(-5px);background:rgba(30,75,48,.72);border-color:rgba(191,239,159,.3)}
+.tag{font-size:10px;color:var(--lime);letter-spacing:1.8px;text-transform:uppercase;font-weight:800}
+.card h3{font-size:22px;line-height:1.3;margin:15px 0}
+.card p{color:var(--muted);line-height:1.75;font-size:14px}
+.read{display:inline-block;color:var(--accent);font-weight:700;margin-top:12px;font-size:13px}
+.about{display:grid;grid-template-columns:.72fr 1.28fr;gap:18px}
+.profile{padding:27px;text-align:left;display:flex;flex-direction:column;align-items:flex-start}
+.avatar{width:84px;height:84px;border-radius:25px;margin:3px 0 18px;display:grid;place-items:center;background:linear-gradient(145deg,#c8f19b33,#6ac58b22);border:1px solid #c9f1a044;font-size:34px;color:var(--lime)}
+.profile h3{margin:8px 0;font-size:20px}
+.profile p,.about-copy p{color:var(--muted);line-height:1.8;font-size:14px}
+.about-copy{padding:30px}
+.about-copy h3{font-size:25px;line-height:1.3;max-width:560px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{padding:8px 12px;border-radius:30px;background:rgba(176,220,181,.07);border:1px solid var(--line);font-size:11px;color:#c9e0cb}
+.article{padding:clamp(22px,4vw,42px);line-height:1.9;color:#d7e7d9}
+.article h3{color:#f1fff1;font-size:22px;margin:30px 0 8px;letter-spacing:-.4px}
+.article p{margin:11px 0;color:#bdcfbf;font-size:14px}
+.article .lead{font-size:17px;color:#e6f4e7;line-height:1.8}
+.note{padding:17px 20px;border-left:3px solid var(--lime);background:rgba(178,225,126,.08);border-radius:0 14px 14px 0;margin:24px 0;color:#e1f2d7}
+.article a{color:var(--lime);text-decoration:underline;text-underline-offset:3px}
+footer{padding:28px 0 55px;color:#91a995;font-size:12px;text-align:left}
+.footerbox{padding:22px 25px}
+@media(max-width:900px){
+ .wrap{width:min(100% - 48px,760px);margin:0 auto}
+ nav{position:sticky;top:10px;left:auto;bottom:auto;width:min(760px,calc(100% - 24px));margin:12px auto 0;height:auto;padding:10px 13px;flex-direction:row;align-items:center;gap:12px;border-radius:18px}
+ .brand{font-size:20px}.links{flex-direction:row;overflow-x:auto;gap:3px}.links a{white-space:nowrap;padding:10px}
+ nav:after{display:none}
+ .hero{min-height:0;padding:70px 0 40px}
+}
+@media(max-width:650px){
+ .wrap{width:calc(100% - 32px)}
+ nav{width:calc(100% - 20px);display:block}
+ .brand{display:block;padding:4px 7px 10px}
+ .links{width:100%}.links a{font-size:11px;padding:9px 10px}
+ .hero{grid-template-columns:1fr;padding-top:54px;gap:20px}
+ .hero h1{letter-spacing:-2.3px}
+ .orb-card{min-height:235px}
+ .grid,.about{grid-template-columns:1fr}
+ .section-head{display:block}.section-head p{margin-top:10px}
+ .section-head h2{font-size:27px}
+ .profile{align-items:flex-start}
+}
+</style>
+</head>
+<body>
+<nav class="glass">
+  <a class="brand" href="#home">262104011</a>
+  <div class="links">
+    <a href="#home">Home</a><a href="#about">About Me</a><a href="#artikel-a">Artikel A</a><a href="#artikel-b">Artikel B</a>
+  </div>
+</nav>
+<main class="wrap">
+<header class="hero" id="home">
+  <div>
+    <p>Halo, saya <strong>Muhammad Fadhil Alvaro</strong>, mahasiswa Teknologi Informasi Universitas Jenderal Achmad Yani Yogyakarta. Website ini menjadi ruang untuk mendokumentasikan pembelajaran, wawasan keamanan siber, dan semangat Hack4Defense.</p>
+    <div class="actions"><a class="btn" href="#artikel-a">Jelajahi Artikel ↗</a><a class="btn secondary" href="#about">Tentang Saya</a></div>
+  </div>
+  <div class="orb-card glass"><div><div class="orb"></div><small>HACK4DEFENSE · ETHICAL · RESPONSIBLE</small></div></div>
+</header>
+
+<section id="about">
+  <div class="section-head"><div><div class="eyebrow">01 / Profil</div><h2>Tentang Saya</h2></div><p>Kenali penulis di balik catatan perjalanan belajar keamanan siber ini.</p></div>
+  <div class="about">
+    <div class="profile glass"><div class="avatar">⌘</div><h3>Muhammad Fadhil Alvaro</h3><p>Mahasiswa Teknologi Informasi<br>UNJAYA · NIM 262104011</p><div class="chips"><span class="chip">Cybersecurity</span><span class="chip">Technology</span></div></div>
+    <div class="about-copy glass"><div class="tag">A little introduction</div><h3>Teknologi bukan hanya tentang menciptakan, tetapi juga menjaga.</h3><p>Saya tertarik mempelajari bagaimana teknologi bekerja, bagaimana ancaman digital muncul, dan bagaimana sistem dapat dirancang agar lebih aman. Melalui website ini, saya ingin menyusun pengetahuan yang saya dapatkan selama perkuliahan menjadi catatan yang mudah dipahami.</p><p><strong>Minat saya:</strong> [TULISKAN MINAT / BIDANG YANG INGIN DIPELAJARI].</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="section-head"><div><div class="eyebrow">02 / Featured</div><h2>Catatan & Artikel</h2></div><p>Dua tulisan utama yang membahas program studi, pertahanan siber, dan pengalaman belajar.</p></div>
+  <div class="grid">
+    <a class="card glass" href="#artikel-a"><div class="tag">Artikel A · Program Studi</div><h3>Hack4Defense: Peran Teknologi Informasi dalam Pertahanan Siber</h3><p>Mengenal keamanan siber, peran pendidikan tinggi, dan bagaimana keahlian teknologi dapat membantu melindungi ruang digital Indonesia.</p><span class="read">Baca artikel ↗</span></a>
+    <a class="card glass" href="#artikel-b"><div class="tag">Artikel B · Refleksi Pribadi</div><h3>Langkah Awal Saya Mengenal Dunia Keamanan Siber</h3><p>Catatan perjalanan sebagai mahasiswa: alasan memilih bidang TI, pengalaman belajar, tantangan, dan harapan ke depan.</p><span class="read">Baca artikel ↗</span></a>
+  </div>
+</section>
+
+<section id="artikel-a">
+  <div class="section-head"><div><div class="eyebrow">03 / Artikel A</div><h2>Hack4Defense & Pertahanan Siber</h2></div></div>
+  <article class="article glass">
+    <p class="lead">Di era ketika pendidikan, komunikasi, layanan publik, dan ekonomi bergantung pada teknologi, keamanan ruang digital menjadi bagian penting dari ketahanan bangsa.</p>
+    <h3>Apa itu keamanan siber?</h3>
+    <p>Keamanan siber adalah upaya melindungi perangkat, jaringan, aplikasi, dan data dari akses atau tindakan digital yang tidak sah. Prinsip dasarnya dikenal sebagai CIA Triad: <strong>Confidentiality</strong> (kerahasiaan), <strong>Integrity</strong> (keutuhan data), dan <strong>Availability</strong> (ketersediaan layanan).</p>
+    <h3>Mengenal Hack4Defense</h3>
+    <p>Hack4Defense dapat dimaknai sebagai semangat menggunakan pengetahuan dan keterampilan keamanan digital untuk tujuan pertahanan. Kemampuan memahami cara kerja serangan dipelajari secara legal dan etis agar kelemahan sistem dapat ditemukan, diperbaiki, dan tidak disalahgunakan.</p>
+    <h3>Peran mahasiswa Teknologi Informasi</h3>
+    <p>Mahasiswa dapat berkontribusi dengan membangun fondasi jaringan dan pemrograman, mempelajari keamanan sistem, melakukan pengujian hanya dengan izin, menjaga privasi, serta membagikan edukasi digital yang bertanggung jawab. Keahlian teknis harus selalu disertai etika.</p>
+    <div class="note">“Belajar memahami cara kerja ancaman bukan untuk merusak, melainkan untuk membangun pertahanan yang lebih baik.”</div>
+    <h3>Langkah sederhana menjaga ruang digital</h3>
+    <p>Gunakan kata sandi unik dan kuat, aktifkan autentikasi dua faktor, periksa alamat tautan sebelum membukanya, perbarui perangkat lunak, dan jangan membagikan data pribadi secara sembarangan.</p>
+    <h3>Kesimpulan</h3><p>Keamanan siber merupakan tanggung jawab bersama. Melalui pendidikan, latihan yang etis, dan kebiasaan digital yang sehat, generasi muda dapat ikut menjaga kepercayaan dan keamanan ruang digital Indonesia.</p>
+    <p><strong>Referensi:</strong> <a href="https://ti.unjaya.ac.id/" target="_blank" rel="noopener">Program Studi Teknologi Informasi UNJAYA</a>; <a href="https://csirt.kemhan.go.id/" target="_blank" rel="noopener">Tim Tanggap Insiden Siber Kementerian Pertahanan</a>; serta <a href="https://peraturan.bpk.go.id/" target="_blank" rel="noopener">basis data peraturan BPK RI</a> untuk menelusuri regulasi terkait pelindungan data dan keamanan siber.</p>
+  </article>
+</section>
+
+<section id="artikel-b">
+  <div class="section-head"><div><div class="eyebrow">04 / Artikel B</div><h2>Perjalanan Belajar Saya</h2></div></div>
+  <article class="article glass">
+    <p class="lead">Setiap perjalanan besar dimulai dari rasa ingin tahu dan keberanian untuk memulai.</p>
+    <h3>Memulai perjalanan di dunia Teknologi Informasi</h3>
+    <p>Memilih pendidikan tinggi merupakan salah satu langkah penting dalam menentukan arah masa depan. Menjadi mahasiswa Teknologi Informasi di Universitas Jenderal Achmad Yani Yogyakarta memberi kesempatan untuk mengenal perkembangan teknologi secara lebih dekat. Perjalanan ini bukan hanya tentang mengikuti perkuliahan, tetapi juga tentang membangun pola pikir, kemandirian, kedisiplinan, dan kemampuan memecahkan masalah.</p>
+    <h3>Mengapa Teknologi Informasi?</h3>
+    <p>Teknologi informasi telah menjadi bagian dari hampir seluruh kegiatan sehari-hari. Saya ingin memahami lebih jauh bagaimana komputer, aplikasi, jaringan, dan sistem digital bekerja. Rasa ingin tahu terhadap proses di balik teknologi menjadi alasan untuk terus belajar, bukan hanya menjadi pengguna, tetapi juga memahami bagaimana teknologi dibuat, dikelola, dan diamankan.</p>
+    <p>Bidang Teknologi Informasi juga memiliki ruang belajar yang luas. Pemrograman melatih cara berpikir logis, jaringan membantu memahami komunikasi ant perangkat, sedangkan keamanan siber mengajarkan pentingnya menjaga data dan sistem. Ketiganya saling berkaitan dalam membangun layanan digital yang bermanfaat dan dapat dipercaya.</p>
+    <h3>Mengenal lingkungan perkuliahan</h3>
+    <p>Masa awal perkuliahan merupakan proses penyesuaian terhadap lingkungan, metode belajar, dan tanggung jawab yang berbeda dari masa sekolah. Mahasiswa dituntut lebih aktif mencari informasi, mengatur waktu, berdiskusi, serta berani bertanya ketika menemukan materi yang belum dipahami. Pertemuan dengan teman-teman baru juga menjadi kesempatan untuk bertukar sudut pandang dan belajar bekerja sama.</p>
+    <h3>Belajar memahami teknologi melalui praktik</h3>
+    <p>Dalam mempelajari Teknologi Informasi, teori perlu diimbangi dengan praktik. Materi jaringan komputer, misalnya, membantu memahami bagaimana perangkat saling terhubung dan bagaimana konfigurasi memengaruhi komunikasi data. Sementara itu, pengenalan pemrograman memperlihatkan bagaimana instruksi disusun agar komputer dapat menjalankan tugas tertentu. Kesalahan saat latihan merupakan bagian dari proses belajar karena mendorong kita memeriksa kembali langkah dan memperbaiki pemahaman.</p>
+    <h3>Mengenal pentingnya keamanan digital</h3>
+    <p>Melalui pembelajaran keamanan siber, saya semakin memahami bahwa aktivitas digital selalu memiliki risiko. Akun, kata sandi, perangkat, jaringan, dan data pribadi perlu dijaga. Kebiasaan sederhana seperti menggunakan kata sandi yang berbeda, mengaktifkan autentikasi dua faktor, memperbarui perangkat lunak, memeriksa tautan, serta tidak membagikan kode verifikasi merupakan langkah awal yang penting.</p>
+    <p>Keamanan siber bukan hanya tentang alat atau kemampuan teknis yang rumit. Kesadaran pengguna, sikap teliti, dan tanggung jawab dalam menggunakan teknologi juga berperan besar. Pengetahuan tentang keamanan harus digunakan secara legal dan etis, dengan izin yang jelas ketika melakukan pengujian sistem.</p>
+    <h3>Tantangan dalam proses belajar</h3>
+    <p>Setiap bidang baru membutuhkan waktu untuk dipahami. Materi teknis terkadang terasa menantang karena memiliki istilah, konsep, dan tahapan praktik yang saling berhubungan. Cara yang dapat dilakukan adalah mencatat materi penting, mengulang pembahasan, mencoba latihan secara bertahap, mencari referensi tepercaya, dan berdiskusi ketika mengalami kesulitan. Konsistensi lebih penting daripada terburu-buru menguasai semuanya.</p>
+    <h3>Kesan, pesan, dan harapan</h3>
+    <p>Saya berharap masa perkuliahan di UNJAYA menjadi kesempatan untuk berkembang, memperluas wawasan, dan membangun keterampilan yang berguna. Kegiatan praktik, diskusi, seminar, serta pembelajaran yang dekat dengan kebutuhan dunia kerja dapat membantu mahasiswa memahami penerapan ilmu secara nyata. Saya juga berharap dapat terus meningkatkan kemampuan komunikasi, kerja sama, dan pemecahan masalah.</p>
+    <p>Ke depannya, saya ingin memperkuat dasar Teknologi Informasi dan mengenal lebih dalam bidang keamanan siber. Saya menyadari bahwa perjalanan menjadi tenaga profesional membutuhkan proses panjang, latihan, dan kemauan untuk terus belajar. Semoga ilmu yang diperoleh dapat digunakan secara bertanggung jawab serta memberi manfaat bagi masyarakat.</p>
+    <div class="note">Artikel ini menggabungkan tema perjalanan awal mahasiswa, ketertarikan pada TI, pengalaman belajar jaringan dan pemrograman, pengenalan keamanan siber, serta harapan masa depan. Sesuaikan bagian pengalaman, kesan, dan target dengan kejadian serta pendapat pribadi sebelum dikumpulkan.</div>
+  </article>
+</section>
+</main>
+<footer><div class="wrap footerbox glass">© 2026 · Muhammad Fadhil Alvaro · Fadhil · Personal Cybersecurity Notes<br><span style="display:inline-block;margin-top:7px">Belajar dengan rasa ingin tahu. Berkarya dengan etika. Melindungi dengan pengetahuan.</span></div></footer>
+</body>
+</html>
